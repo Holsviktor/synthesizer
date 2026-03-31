@@ -8,3 +8,4 @@ cargo run --release
      w e  r t y  o p
     a s df g h jk l ;
 ```
+The lowest note is C2, and the highest note is E3
