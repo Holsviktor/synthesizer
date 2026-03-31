@@ -1,3 +1,9 @@
+# Synthesizer
+
+A basic polyphonic synthesizer which can be controlled by the keyboard.
+The synthesizer only has one hard-coded sound, which is a square wave 
+bell with some reverb.
+
 ### Must be run with:
 ```
 cargo run --release 
