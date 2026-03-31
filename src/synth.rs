@@ -8,7 +8,7 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, SizedSample};
 use fundsp::prelude::*;
 
-const A4: f32 = 110.0;
+const BASE_A: f32 = 110.0;
 
 pub fn synth_loop(event_receiver: Receiver<Event>) -> Option<()> {
     let host = cpal::default_host();
@@ -110,7 +110,7 @@ where
     }
 }
 fn note_to_frequency(semitones_from_a4: i32) -> f32 {
-    A4 * f32::powf(2.0, semitones_from_a4 as f32 / 12.0)
+    BASE_A * f32::powf(2.0, semitones_from_a4 as f32 / 12.0)
 }
 fn get_key_frequency(button: &char) -> Option<f32> {
     match button {
