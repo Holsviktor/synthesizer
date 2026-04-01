@@ -10,6 +10,30 @@ use terminal_interface::*;
 
 
 fn main() -> io::Result<()> {
+    println!("     .-.            .-.");
+    println!("    /   \\          /   \\");
+    println!("   |   _ \\        / _   |");
+    println!("   ;  | \\ \\      / / |  ;");
+    println!("    \\  \\ \\ \\_.._/ / /  /");
+    println!("     '. '.;'    ';,' .'");
+    println!("       './ _    _ \\.'");
+    println!("       .'  a __ a  '.");
+    println!("  '--./ _,   \\/   ,_ \\.--'");
+    println!(" ----|   \\   /\\   /   |----");
+    println!("  .--'\\   '-'  '-'    /'--.\"");
+    println!("      _>.__  -- _.-  `;");
+    println!("    .' _     __/     _/");
+    println!("   /    '.,:\".-.\\    /:");
+    println!("   |      \\.'   `\"\"`'.\\\\");
+    println!("    '-,.__/  _   .-.  ;|_");
+    println!("    /` `|| _/ `\\/_  \\_|| `\\");
+    println!("   |    ||/ \\-./` \\ / ||   |");
+    println!("    \\   ||__/__|___|__||  /");
+    println!("     \\_ |_Happy Easter_| /");
+    println!("jgs .'  \\ =  _= _ = _= /`\\");
+    println!("   /     `-;----=--;--'   \\");
+    println!("   \\    _.-'        '.    /");
+    println!("    `\"\"`              `\"\"`");
     let (event_sender, event_receiver): (Sender<Event>, Receiver<Event>) = channel();
     Builder::new()
         .name("synth_thread".to_string())

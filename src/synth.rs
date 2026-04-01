@@ -38,7 +38,8 @@ where
 
     let mut pressed_keys: HashSet<char> = HashSet::new();
     let mut is_alive = true;
-    println!("Starting loop!\r\n");
+    println!(" w e  t y u  o p\r");
+    println!("a s df g h jk l ;\r");
 
     let mut frontend = Sequencer::new(0, 2, ReplayMode::None);
     let mut backend = frontend.backend();
@@ -70,28 +71,30 @@ where
             }
         });
 
-        for key in pressed_keys.iter() {
-            if notes.contains_key(key) {
+        for key in pressed_keys.drain() {
+            if notes.contains_key(&key) {
                 continue;
             }
             print!("{} ", key);
-            let freq = match get_key_frequency(key) {
+            let freq = match get_key_frequency(&key) {
                 Some(f) => f,
                 None => continue,
             };
 
             notes.insert(
-                *key,
+                key,
                 frontend.push_relative(
                     0.0,
-                    f64::INFINITY,
+                    1.0,
                     Fade::Smooth,
                     0.0,
                     0.1,
                     create_oscillator(freq),
                 ),
             );
+
         }
+
         clear_screen()?;
     }
 
@@ -137,7 +140,7 @@ fn get_key_frequency(button: &char) -> Option<f32> {
 
 fn create_oscillator(freq: f32) -> Box<dyn AudioUnit + 'static> {
     Box::new(
-        (1.0 * (constant(freq * 1.0) >> square())) * envelope(|t: f32| (-t * 10.0).exp())
+        (1.0 * (constant(freq * 1.0) >> square())) * envelope(|t: f32| (-t * 20.0).exp())
             >> highpass_hz(500.0, 1.0)
             >> pan(0.0)
             >> reverb_stereo(10.0, 0.8, 0.3),
